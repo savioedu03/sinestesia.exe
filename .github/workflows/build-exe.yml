@@ -1,0 +1,41 @@
+name: Build EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Conferir arquivos
+        shell: bash
+        run: |
+          ERRO=0
+          for f in main.js preload.js sintese-pc.js package.json icone.png; do
+            if [ ! -f "$f" ]; then echo "::error::FALTA o arquivo $f na raiz"; ERRO=1; fi
+          done
+          for f in index.html app.js style.css dicionario.js; do
+            if [ ! -f "www/$f" ]; then echo "::error::FALTA www/$f"; ERRO=1; fi
+          done
+          exit $ERRO
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Gerar EXE
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npm run build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sinestesia-exe
+          path: dist/Sinestesia.exe
