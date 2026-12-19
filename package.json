@@ -1,0 +1,39 @@
+{
+  "name": "sinestesia-pc",
+  "version": "2.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.leitortts.app",
+    "productName": "Sinestesia",
+    "files": [
+      "main.js",
+      "preload.js",
+      "sintese-pc.js",
+      "icone.png",
+      "www/**/*"
+    ],
+    "win": {
+      "icon": "icone.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Sinestesia.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}
